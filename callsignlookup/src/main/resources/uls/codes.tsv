@@ -1,0 +1,632 @@
+# Generated from the FCC ULS public access documentation (see README, Data source):
+# uls_code_definitions_20240718.txt and special_cond_code_20210329.txt (all-service codes).
+class	A	Advanced
+class	E	Amateur Extra
+class	G	General
+class	N	Novice
+class	P	Technician Plus
+class	T	Technician
+attachment	0	GIS Map Files
+attachment	0C	Confidential GIS Map Files
+attachment	10100	Resumes/Vitae
+attachment	10101	Additional Site Information
+attachment	10102	Tribal/NHO Involvement
+attachment	10103	Local Government Involvement
+attachment	10104	Public Involvement
+attachment	10105	Area of Potential Effects
+attachment	10106	Historic Properties for Visual Effects
+attachment	10107	Historic Properties for Direct Effects
+attachment	10108	Mitigation
+attachment	10109	Photographs
+attachment	10110	Map Documents
+attachment	10111	Confidential
+attachment	10112	State-Specific Forms
+attachment	10113	Cultural Resources Report
+attachment	10114	Other
+attachment	10115	Confidential Tribal Data
+attachment	10116	Memorandum of Agreement (MOA)
+attachment	10117	Environmental Assessment (EA)
+attachment	10118	Photograph
+attachment	10119	Map Documents
+attachment	10120	Correspondence
+attachment	10121	Finding of No Significant Impact (FONSI)
+attachment	10122	Confidential Document
+attachment	10123	Confidential Tribal Data Document
+attachment	10124	Other Document
+attachment	10125	Response to SHPO/THPO Request for Information
+attachment	10126	GIS Map Files
+attachment	2	Revised Filing Deadline Attachment
+attachment	74	Rule 74.832(e) Certification
+attachment	A	Application
+attachment	AA	Status of Environmental Review
+attachment	AM	Adaptive Modulation Certification
+attachment	B	Cellular Cross Interest
+attachment	BC	Buildout Confirmation
+attachment	BJBA	Bidding/Joint Bidding Agreement
+attachment	C	Confidentiality
+attachment	D	Divestiture
+attachment	DEA	Designated Entity Agreement
+attachment	E	603-T (Spectrum Leasing)
+attachment	F	Fee Exemption
+attachment	G	"BRSChannel 1,2,2A Notification"
+attachment	H	Hurricane Relief
+attachment	I	Indirect Ownership
+attachment	J	Private Commons
+attachment	JVA	Joint Venture Agreement
+attachment	K	Sublease
+attachment	L	Letter
+attachment	M	800 MHz Band Reconfiguration
+attachment	N	Ownership
+attachment	NBAND	Rule 90.209(b)(6) Certification
+attachment	O	Other
+attachment	OA	Other Agreement
+attachment	P	Pleading
+attachment	PAMSA	Post-Auction Market Structure Agreement
+attachment	Q	Confidential Pleading
+attachment	R	Data Correction
+attachment	RSP	Rural Service Provider Bidding Credit
+attachment	RWP	Rural Wireless Partnership
+attachment	S	1.2112(a)(6)
+attachment	T	47 C.F.R. 17.7(e)(1) ASR Exemptions
+attachment	TN	5.9 Transition Notification
+attachment	U	Quiet Zone Consent
+attachment	V	YC/YH attachment
+attachment	W	Waiver
+attachment	X	Tribal Govt. Certification
+attachment	Y	Tribal Lands Waiver Request
+attachment	Z	TCNS Internal Reply
+entity	CE	Transferee contact
+entity	CL	Licensee Contact
+entity	CR	Assignor or Transferor Contact
+entity	CS	Lessee Contact
+entity	E	Transferee
+entity	L	Licensee or Assignee
+entity	O	Owner
+entity	R	Assignor or Transferor
+entity	S	Lessee
+applicant	B	Amateur Club
+applicant	C	Corporation
+applicant	D	General Partnership
+applicant	E	Limited Partnership
+applicant	F	Limited Liability Partnership
+applicant	G	Governmental Entity
+applicant	H	Other
+applicant	I	Individual
+applicant	J	Joint Venture
+applicant	L	Limited Liability Company
+applicant	M	Military Recreation
+applicant	N	Tribal Entity
+applicant	O	Consortium
+applicant	P	Partnership
+applicant	R	RACES
+applicant	T	Trust
+applicant	U	Unincorporated Association
+applicant	Z	Tribal Entity Controlled by a Business
+status	X	Termination Pending
+status	T	Terminated
+license	A	Active
+license	C	Canceled
+license	E	Expired
+license	L	Pending Legal Status
+license	P	Parent Station Canceled
+license	T	Terminated
+license	X	Term Pending
+dev	D	Developmental
+dev	M	Demonstration
+dev	N	Regular
+dev	S	Special Temporary Authority (STA)
+history	10MCOM	10 MHz Geographic Overlap Review Completed
+history	172COM	Review of Channel 172 Completed
+history	20COM	2065/2079 Review Completed
+history	38GOFF	Offlined For 38.6 - 40 GHz Review.
+history	602COM	Form 602 Review Completed
+history	602OFF	Offlined for Form 602 Review
+history	603TCN	Converted from a 603T application.
+history	700COM	Offlined for 700 MHz Review Completed
+history	702COM	700 MHz Canadian Treaty Compliance completed
+history	703COM	700 MHz Mexican Treaty Compliance completed
+history	704COM	Canadian/Mexican border check completed
+history	72CCOM	72-76 MHz Coordination Completed (Channel 4/5)
+history	72OCOM	72-76 MHz Coordination Completed (Op Fixed)
+history	800COM	Completed 800 MHz Band Reconfiguration Review
+history	929COM	929.0125-929.4875 /MHz review completed
+history	ACSCOM	Associated Call Sign Review Completed
+history	ADDCOM	Manual Address Correction Complete
+history	AFCOM	AFTRCC Review Completed
+history	AFRCOM	Application for Review Consideration Completed
+history	AFROFF	Offlined for Application for Review Consideration
+history	ALCOM	Alert List Review Completed
+history	ALOCOM	Already Occurred Review Completed
+history	ALOFF	Offlined for Alert List Review
+history	AMACOM	Review of Trustee Change Completed
+history	AMSCOM	AM Station Review Completed
+history	ANATRM	Antenna Terminated Through Auto Term Process
+history	AOCCOM	CA county coordination review completed
+history	AOCOM	Alien Ownership Review Completed
+history	AONCOM	Area of Operation = N or U review completed
+history	AOOFF	Offlined for Alien Ownership Review
+history	AOPCOM	"Coordinate review (N/Line A, E/Line C) completed"
+history	APACC	Application Accepted
+history	APCON	Application Consented
+history	APCRTC	Litigation or Court Action Closed
+history	APDIS	Application Dismissed
+history	APDIS1	Application Dismissed due to Aged Return
+history	APDIS2	Application Dismissed due to Parent Facility Expir
+history	APGRP	Application Granted in Part
+history	APGRT	Application Granted
+history	APOCOM	Coser Spec Cond Review (155.475 MHz) completed
+history	APPCOM	Change of applicant type code review completed
+history	APPOFF	Offlined change of applicant type code review
+history	APRTN	Application Returned
+history	APRVCC	Canceled Coser Application Review Completed
+history	APRVIC	Canceled Iracs Application Review Completed
+history	APTR2	Application Set to Returned Status.
+history	APWD	Application Withdrawn
+history	ARECOM	Area of Operation Review Completed
+history	ASCCOM	Associated Call Sign Review Completed
+history	ASROFF	Offlined for ASR review
+history	ATCOM	Attachment Review Completed
+history	ATOFF	Offlined for Attachment Review
+history	ATRCOM	Applicant Type Review Completed
+history	ATTCOM	Attachment Received
+history	AUTCOM	Auto Termination Review Completed
+history	AUTHPC	Consent Authorization Printed
+history	AUTHPR	Authorization Printed
+history	AUTHRP	Reference Copy Authorization Printed
+history	AUTOFF	Offlined for Auto Termination Review
+history	AUTRLP	Registration Letter Printed
+history	BARCOM	Station transmit loc outside CDBS station complete
+history	BAROFF	Station transmit loc outside CDBS parent station.
+history	BIDCOM	Bidding Credit data Review Completed
+history	BILCOM	Offline for Billing Completed
+history	BILOFF	Offlined for Billing
+history	BKPCOM	Bankruptcy Review Completed
+history	BLDCOM	Buildout Notification Review Completed
+history	BNDCOM	Bandwidth Review Completed.
+history	BNDOFF	Bandwidth Review (Coser/Irac Major/Minor Failed).
+history	BOCOM	NT/EX Buildout Untimely Filing Review Complete
+history	BOOFF	Offlined for NT/EX Buildout Untimely Filing Review
+history	BORDCM	Border Coordinate Review Completed
+history	BORDOF	Offlined for Border Coordinate Review
+history	BQCOM	Basic Qualification Review Completed
+history	BQOFF	Offlined for Basic Qualification Review
+history	BRECOM	BR/ED Review Completed
+history	CAECOM	Review of Coser Errors Completed
+history	CAEOFF	Review Coser Errors
+history	CANCOM	Manual Coser Review Completed
+history	CANCSE	Cancel Coser Sent to Canada
+history	CANFRC	Forced Coser Review Completed
+history	CANOSE	On-Air Coser Sent to Canada
+history	CANRE	Received from Canada
+history	CANRSE	Recon Coser Sent to Canada
+history	CANSC	Coser Screening Completed
+history	CANSE	New Coser Sent to Canada
+history	CECOM	CE Review Completed
+history	CEOFF	Offlined for CE Review
+history	CFBCOM	C/F Block Review Completed
+history	CG2COM	CGSA review completed
+history	CGSCOM	Alt CGSA study completed
+history	CIBCOM	CIB Action Completed
+history	CLICOF	Review pending App for removal of canceled license
+history	CLSCOM	Closed Bidding data Review Completed
+history	CMTCOM	T1/T2/T3 Commercial License Review Complete
+history	CNRCOM	Canada/Narrowbanding Review completed
+history	COMCOM	Compliance with Section 27.1203 Review Completed
+history	CONEX	Construction Date Extended
+history	COR	Internal Correction Applied
+history	CORADD	Internal Correction - License Added
+history	COVNT	Required Notification of Const/Coverage
+history	CPCOM	Review for CPOFF Completed
+history	CPLCOM	CP Location Review Completed
+history	CPOCOM	Review for CP OFF Air Completed
+history	CSACOM	Four-Letter Call Sign Assignment Complete
+history	CSPCOM	Coser Spec Cond Review (155.475 MHz) Completed
+history	CTACOM	Cable TV/Attributable Interest Review Completed
+history	CZCCOM	Coordination Zone Check Completed
+history	CZCOFF	Offlined for Coordination Zone Check
+history	CZRCOM	Canadian Zone Review Complete
+history	CZROFF	Offlined for Canadian Zone Review
+history	DBCOM	DO/DM Consolidation Review Complete
+history	DCIACO	DCIA FRN Review Completed
+history	DEMCOM	Demonstration Review Completed
+history	DEMOFF	Offlined for Demonstration Review
+history	DEVCOM	Developmental Review Completed
+history	DEVOFF	Offlined for Developmental Review
+history	DFTCOM	Review application for criteria of R&O FCC 05-144
+history	DIREV	Dismissed Application Reversed
+history	DMCCOM	Demonstration - Coser clearance closed
+history	DMMCOM	Demonstration - Coser manual offline closed
+history	DMZCOM	Demonstration - Coser clearance zone check closed
+history	DSHCOM	Manual Domestic MMSI Number Assignment Complete
+history	DTBCOM	Date of Birth Review Completed
+history	DTSCOM	Cable TV/Attributable Interest Review Completed
+history	DWVCOM	Waiver/Deferral of Fees Review Completed
+history	EDRCOM	Expiration Date Review Completed
+history	EFCAPR	Application receipt email failed: CORES email
+history	EFCFND	FRN Disassociation email failed: CORES email
+history	EFCFNR	FRN Re-association email failed: CORES email
+history	EFCFRN	FRN Association email failed: CORES email
+history	EFRCOM	Electronic Filing Review Completed
+history	EFROFF	Offline for Mandatory Electronic Filing Review
+history	EFUAPR	Application receipt email failed: ULS email
+history	EFUFND	FRN Disassociation email failed: ULS email
+history	EFUFNR	FRN Re-association email failed: ULS email
+history	EFUFRN	FRN Association email failed: ULS email
+history	EFURNW	Public Safety Renewal email failed: ULS email
+history	ELGCOM	Eligibility Review Completed
+history	ENFCOM	Enforcement Bureau Action Completed
+history	ENFOFF	Offlined for Enforcement Bureau Action
+history	ENGCOM	Engineering Review Completed
+history	ENGOFF	Offlined for Engineering Review
+history	ERPCOM	Radial ERP greater than 450 watts completed
+history	ESCAPR	Application receipt email sent: CORES email
+history	ESCFND	FRN Disassociation email sent: CORES email
+history	ESCFNR	FRN Re-association email sent: CORES email
+history	ESCFRN	FRN Association email sent: CORES email
+history	ESUAPR	Application receipt email sent: ULS email
+history	ESUFND	FRN Disassociation email sent: ULS email
+history	ESUFNR	FRN Re-association email sent: ULS email
+history	ESUFRN	FRN Association email sent: ULS email
+history	ESURNW	Public Safety Renewal email sent: ULS email
+history	EXCOM	Extension of Time Review Completed
+history	EXPCOM	Manual License Status Change Completed
+history	EXPOFF	Offlined for Manual License Status Change
+history	EXTCOM	Extended implementation review completed
+history	FCRCOM	Frequency Coordination Review Completed
+history	FCROFF	Offlined for Frequency Coordination Review
+history	FORCOM	Forbearance/Already Occurred Review Completed
+history	FRATRM	Frequency Terminated Through Auto Termination Proc
+history	FRCCOM	FRC_OP_Class Code/Endorsement review complete
+history	FRDCOM	Forbearance Date Review Completed
+history	FRSCOM	Invalid frequency/radio service review completed
+history	FVCOM	Fee Validation Completed
+history	FVDCOM	Fee Determination Completed
+history	FVDOFF	Offlined for Fee Determination
+history	FVPCNF	Payment Confirmed
+history	FVPCOM	Payment Verification Completed
+history	FVPOFF	Offlined for Payment Verification
+history	FXCOM	Faxed Attachment Review Completed
+history	GCOCOM	Review of Grant/Consumm Failure Completed
+history	GEOCOM	Geographic Overlap Review Completed
+history	GFRCOM	Grandfathered Station Review Completed
+history	GFROFF	Offlined for Grandfathered Station Review
+history	GMRCOM	GMRS Application Review Completed
+history	GRCOM	Grant Fail Review Completed
+history	GROFF	Review Application. Grant Failed.
+history	GRREV	Granted Application Reversed
+history	GSOCOM	GSO Review Completed
+history	GSOOFF	Offlined for GSO Review
+history	HFRCOM	HF Enroute/App 27 Review Completed
+history	HRGCOM	Hearing Review Completed
+history	HRGOFF	Offlined for Hearing
+history	IFRBRE	Received from IFRB
+history	INACOM	Inactive Call Sign Review Complete
+history	INSCOM	Installment Payment data Review Completed
+history	INTCOM	Location within 72 km of border completed
+history	INTDUP	Internal Duplicate Requested
+history	INVCOM	Involuntary/Invountary Date Review Completed
+history	IQCOM	Registered Location Coord Review Completed
+history	IRACC2	Condition 2 Received from IRAC
+history	IRACC3	Condition 3 Received from IRAC
+history	IRACCS	Cancel IRAC Sent
+history	IRACDW	Generate Dismissed or Withdrawn IRAC
+history	IRACFS	FAA/IRAC--Sent to OET
+history	IRACRC	Frequency offline review complete
+history	IRACRE	Received from IRAC
+history	IRACRO	Clearance returned from Irac with objection
+history	IRACRV	Offlined for Irac STA/Demonstration Review
+history	IRACSC	IRAC Screening Completed
+history	IRACSE	IRAC--Sent to OET
+history	IRAFRC	Forced Irac Review Completed
+history	IRAFRV	Review - Forced Irac Canceled Due to Major Mod
+history	IRAOFC	Offlined for Open Cancel AI on Inactive App Review
+history	ISHCOM	Manual Intl MMSI Number Assignment Complete
+history	LBOCOM	NT/EX Lower Buildout Untimely Filing Review Comple
+history	LDACOM	Licensing Division Analysis Completed
+history	LEASGE	Lease Generated
+history	LEAUA	Lease Administrative Update Applied
+history	LECAN	Lease Canceled
+history	LEEXP	Lease Status Set to Expired
+history	LEEXT	Lease Extention
+history	LEGCOM	Legal Review Completed
+history	LEGOFF	Offlined for Legal Review
+history	LEISS	Lease Issued
+history	LEMOD	Lease Modified
+history	LESLPR	Lease Letter Sent
+history	LETACS	Audit Cancellation Letter Sent
+history	LETATS	Audit Termination Letter Sent
+history	LETCAS	Cancellation Letter Sent
+history	LETCMS	Consummation Reminder Letter Sent
+history	LETCNS	Construction/Coverage Reminder Letter Sent
+history	LETCOS	Coser HIA Return Letter Sent
+history	LETDCS	Failure to Notify Dismissal Letter Sent
+history	LETDFS	Deleted Frequency Letter Sent
+history	LETDIS	Dismissal Letter Sent
+history	LETDLS	Unprocessable Dismissal Letter Sent for Live Money
+history	LETDUS	Unprocessable Dismissal Letter Sent
+history	LETERM	Lease Terminated
+history	LETGIS	Grant in Part Letter Sent
+history	LETLTS	License Termination Letter Sent
+history	LETNNS	Aircraft Termination Letter Sent
+history	LETRAN	Lease Transferred
+history	LETREG	Generate Renewal Reminder Letter
+history	LETRES	Renewal Reminder Letter Sent
+history	LETRTS	Return Letter Sent
+history	LETRUS	Unprocessable Return Letter Sent
+history	LETSTS	Ship Termination Letter Sent
+history	LETTRS	License Auto Termination Letter Sent
+history	LEXCOM	Expired License Review Complete
+history	LEXOFF	Offlined for Expired License Review
+history	LIASS	License Assigned (Full Assignment)
+history	LIAUA	Administrative Update Applied
+history	LICAN	License Canceled
+history	LICARE	License Cancellation Reversed
+history	LICCNV	License Converted
+history	LIDUP	Duplicate Authorization Generated
+history	LIEXP	License Status Set to Expired
+history	LIISS	License Issued
+history	LIMOD	License Modified
+history	LIPASS	License Assigned (Partial Assignment)
+history	LIPND	License Assigned (Partition/ Disaggregation)
+history	LIPPND	License Issued from a Partial/P&D Assignment
+history	LIREN	License Renewed
+history	LIRIN1	License reinstated-parent station was un- canceled
+history	LIRIN2	License reinstated-parent station was undismissed
+history	LITEAT	License Terminated by Auto Term Process
+history	LITERE	License Termination Reversed
+history	LITERM	License Terminated
+history	LITIN	License TIN Added
+history	LITRAN	License Transferred
+history	LMNCOM	Licensee Name Mismatch Review Complete
+history	LMNOFF	Offlined for Licensee Name Mismatch
+history	LMSCOM	LMS Review Completed
+history	LNMCOM	Licensee name change review completed
+history	LNMOFF	Licensee name changed in CDBS
+history	LOATRM	Location Terminated Through Auto Termination Proce
+history	LOCCOM	Location Review Completed
+history	LOCOFF	Offlined for Location Review
+history	LSLCOM	P&D of Leased Services Review Completed
+history	LTSAPR	Application Receipt Letter sent
+history	LTSFND	FRN Disassociation Letter sent
+history	LTSFNR	FRN Re-association Letter sent
+history	LTSFRN	FRN Association Letter sent
+history	MAPCOM	603/608 Map Upload Review Completed
+history	MARCOM	RO/RM Market application review complete
+history	MAROFF	Offlined for RO/RM Market application review
+history	MCCOM	MC - FC Cancellation Review Completed
+history	MDONC	"This Call Sign previously P&Ded, review channels
+history	MDRCOM	Mail Delivery Review Completed
+history	MEXCOM	Mexico Coordination Review Completed
+history	MEXOFF	Offlined for Mexico Coordination
+history	MEXRE	Received from Mexico
+history	MJCOM	Major Amendment Review Completed
+history	MJREV	Offlined for Major Amendment Review
+history	MMBCOM	MMB Referral Completed
+history	MMBOFF	Offlined for MMB Referral
+history	MMCOM	Multiple Mod (Conflict) Review Completed
+history	MMMCOM	Major Merger Review Completed
+history	MMMOFF	Offlined for Major Merger Review
+history	MMOFF	Offlined for Multiple Mod (Conflict) Review
+history	MMWCOM	Merger Review Completed
+history	MMWOFF	Offlined for Merger Review
+history	MOBCOM	Mobile Count Review Completed
+history	MOBOFF	Offlined for Mobile Count
+history	MODCOM	Offlined for Change in Receive Location Closed
+history	MODFLD	Assignor modified a callsign - Recheck frequencies
+history	MODOFF	Offlined for Change in Receive Location
+history	MRSCOM	NT/EX Multiple Private/Commercial Review Complete
+history	MRSOFF	Offlined for NT/EX Multiple Priv/Comm Review
+history	MTSCOM	MTS Completed
+history	MTSOFF	Offlined for MTS
+history	MULCOM	MULTICOM Review Completed
+history	MWLCOM	MW Link Transmit and Receive Coordinates verificat
+history	MXCOM	MX Processing Completed
+history	MXNCOM	Mutually Exclusive Review (no rules) Completed
+history	MXRCOM	Mutually Exclusive Review (rules) Completed
+history	MZRCOM	Mexican Zone Review Complete
+history	MZROFF	Offlined for Mexican Zone Review
+history	NEPCOM	NEPA Review Completed
+history	NEPOFF	Offlined for NEPA Review
+history	NNCOM	N-Number Conflict with Amateur Call Sign Review Co
+history	NPCOM	Northern Pacific Review Completed
+history	NTACOM	NT/EX Amendment Review Completed
+history	NTAOFF	Offlined for NT/EX Amendment Review
+history	NTBCOM	NT Buildout Deadline Review completed
+history	NTECOM	NT/EX Error Review Complete
+history	NTEOFF	Offlined for NT/EX Error Review
+history	NTGCOM	NT Grant Hold Review Complete
+history	NTGOFF	Offlined for NT Grant Hold
+history	NTICOM	NTIA Coordination Review Completed
+history	NWACOM	Non-Wireless Activity Review Completed
+history	PAATRM	Path Terminated Through Auto Term Process
+history	PARREB	"Parent Station, Once Silent, Is Broadcasting Again"
+history	PARSIL	Parent Station Went Silent
+history	PCCOM	Private/Commercial Review Completed
+history	PCECOM	Review of Pre-Canada Errors Completed
+history	PCEOFF	Review Pre-Canada Errors
+history	PCKCOM	Pack Review Completed
+history	PCKOFF	Offlined for Pack Review
+history	PCRCOM	Public Coast Review Completed
+history	PFCOM	Public Fixed Review Completed
+history	PFDCOM	Review of PFD at Border Completed
+history	PFDOFF	Offline for PFD at Border Review
+history	PFRCL	Petition for Reconsideration Period Closed
+history	PFRCOM	Petition for Reconsideration Review Completed
+history	PFRRE	Petition for Reconsideration Received
+history	PH2COM	Review of Phase 2 application completed
+history	PLAUPR	Paperless Authorization Printed
+history	PLRRPR	Paperless Renewal Reminder Letter
+history	PMTCOM	Installment Payment Review Completed
+history	PNACC	Accepted for Filing PN Generated
+history	PNACT	Action PN Generated
+history	PNLIMR	Market Based Auto Term PN Generated
+history	PNLISR	Site Based Auto Term PN Generated
+history	PRCOM	Puerto Rico Review Completed
+history	PRCOM2	Puerto Rico Review Completed
+history	PROFF	Offlined for Notification from Puerto Rico
+history	PTDCOM	Petition to Deny Review Completed
+history	PUBCOM	Part 90 Public Safety Services Review Completed
+history	PWVCOM	Grand/waiver/func integ question review completed
+history	PWVOFF	"Checked Y to grand/waiver/func integ question 8c"""
+history	QZCOM	NRAO/NRRO Review Completed
+history	QZCOM2	NRAO/NRRO Review Completed
+history	QZNCOM	Quiet Zone Notification Completed
+history	QZNOFF	Waiting for Quiet Zone Notification
+history	QZOFF	Offlined for Notification from NRAO/ NRRO
+history	QZOFF2	Waiting for Notification from NRAO/NRRO
+history	QZRVC	Review of Quiet Zone Attribute Change Completed
+history	QZRVW	Offlined for Review of Quiet Zone Attribute Change
+history	RCDUP	Reference Copy Duplicate Requested
+history	RCSCOM	Receiver Call Sign Review Completed
+history	RCSOFF	Offlined for Receiver Call Sign Review
+history	RDLCOM	Redlight Review Completed
+history	RDLOFF	Offlined for Red Light
+history	RECAM	Amendment Received
+history	RECAU	Administrative Update Received
+history	RECCA	Cancellation of License Received
+history	RECCHK	Offlined For Coser Recon Check
+history	RECCOM	Coser Recon Check Completed
+history	RECDC	Data Correction Application Applied
+history	RECDU	Duplicate License Request Received
+history	RECEX	Request for Extension of Time Received
+history	RECMD	Modification Received
+history	RECMJ	Major Modification Received
+history	RECNE	New Application Received
+history	RECNT	Required Notification Received
+history	RECRL	Registration of Location/Link Received
+history	RECRM	Renewal/Modification Received
+history	RECRO	Renewal Only Received
+history	RECWD	Withdrawal of Application Received
+history	REGCOM	Regulatory Status Review Complete
+history	RLMCOM	Rulemaking Decision Completed
+history	RLMOFF	Offlined for Rulemaking
+history	RLOFF	Offlined for Link/Location Review
+history	RLPR	Registration Letter Printed
+history	RMCOM	Renewal/Mod Review Completed
+history	RMOFF	Offlined for Renewal/Mod Review
+history	ROBCOM	Renewal: Buildout Deadline Review Completed.
+history	ROMCOM	Untimely filed RO/RM Review Completed
+history	ROMOFF	Offlined for Untimely filed RO/RM Review
+history	RONCOM	RO: Pending NT Review completed.
+history	ROXCOM	RO: Pending EX Review completed.
+history	RSCCOM	Radio Service Review Completed
+history	RSCOFF	Offlined for Radio Service Review
+history	RSPCOM	Reduced Service Providers Review Completed
+history	RTPEND	Returned to Pending
+history	SABCOM	Radial data height-power limit review completed
+history	SBCCOM	ML Bidding Credit Eligibility Review Completed
+history	SBGCOM	Radial data height-power limit review completed
+history	SCBCOM	ML Closed Bidding Eligibility Review Completed
+history	SCCOM	Southern California Review Completed
+history	SCHCOM	Four-Letter Call Sign Review Complete
+history	SCRCOM	Manual Domestic MMSI Number Assignment Complete
+history	SCSCOM	Subscriber Call Sign Review Completed
+history	SDACOM	Additional SID review completed
+history	SDNCOM	New SID review completed
+history	SECCOM	Offline for compliance with Section 20.9 completed
+history	SGACOM	Review of Slow Growth - Application - Completed
+history	SGLCOM	Review of Slow Growth - License - Completed
+history	SHXCOM	Ship Exemption Review Complete
+history	ML	Installment Payment Elig Review Completed
+history	SLPEXC	Streamline Processing Exclusivity Review Completed
+history	SMBCOM	SMR Buildout Review Completed
+history	SMICOM	Review of SMR Special Conditions Completed
+history	STACCZ	STA - Coser clearance zone check was not created
+history	STACGE	STA - Coser clearance was not created
+history	STACOM	STA Review Completed
+history	STAOFF	Offlined for STA Review
+history	STBCOM	Bill for Emergency STA Completed
+history	STBOFF	Offlined to Bill for Emergency STA
+history	STCCOM	STA - Coser clearance closed
+history	STLCOM	Short Term Lease Expiration Date Review Completed
+history	STMCOM	STA - Coser manual offline closed
+history	STZCOM	STA - Coser clearance zone check closed
+history	TACOM	TowAir Check Completed
+history	TBCCOM	TL Bidding Credit Status Review Completed
+history	TCBCOM	TL Closed Bidding Status Review Completed
+history	TCCOM	Tower Tolerance Check Completed
+history	TCRCOM	TLBC Coverage Requirement Completed
+history	TCREVC	Terminated Component Review Completed
+history	TINCOM	TIN/Name Verification Completed
+history	TINOFF	Offlined for TIN/Name Verification
+history	TIPCOM	TL Installment Payment Status Review Completed
+history	TLBCOM	Tribal Land Bidding Credit Review Completed
+history	TLSCOM	short term De Facto Transfer Leases verification c
+history	TOWCOM	Review of 47 C.F.R. 17.7(e)(1) completed
+history	TOWGCM	Failed Grant-Time Tower Clearance Check Completed
+history	TOWOFF	Offlined for review of 47 C.F.R. 17.7(e) (1)
+history	TOWRE	Received from Tower
+history	TOWSE	Sent to Tower
+history	TPECOM	Term Pending Exclusion Review Completed
+history	TPRCOM	Term Pending Review Completed
+history	UCFCOM	Untimely Constructed/Filed Review Completed
+history	UCFOFF	Offlined for Untimely Constructed/Filed Review
+history	UCOCOM	Untimely Construction Review Completed
+history	UCOOFF	Offlined for Untimely Construction Review
+history	UMRCOM	Utility Mobile Review Completed
+history	UNCOM	UNICOM Review Completed
+history	UNECOM	Unicom Eligibility Review Completed
+history	VANCOM	Schedule D Eligibility A or C review completed
+history	VRCOM	RO Vanity Review Completed
+history	WACOM	Other Wireless Activity Review Completed
+history	WAVCOM	Wavier Review Completed
+history	WAVOFF	Offlined for Waiver Review
+history	WDREV	Withdrawn Application Reversed
+history	WNTCOM	NT Waiver Removal Review Complete
+history	WRECOM	Waiver Renewal- 30 days Review Completed
+history	WREOFF	Offlined for Renewal Waiver- 30 days Review
+history	WSCCOM	Wavier Special Condition Review Completed
+history	XBRCOM	Transborder Coordination Completed
+history	XBROFF	Offlined for Transborder Coordination
+special	80	Custom Special Condition
+special	200	This authorization is granted subject to the provisions set forth in paragraphs 35, 38, 40, 41 and 44 of, MOBILEMEDIA CORPORATION, et al., WT Docket No. 97-115 Memorandum Opinion and Order, FCC 99-15(1999)
+special	252	This authorization is subject to the condition that the licensee shall comply with Sections 20.6 and 24.833 of the Commission's rules, 47 C.F.R. 20.6 and 24.833.
+special	253	This authorization is conditioned on compliance with any current or future sharing arrangements, agreements, or treaties between the United States and Canada or between the United States and Mexico.
+special	254	This authorization is subject to the condition that, in the event that systems using the same frequencies as granted herein are authorized in an adjacent foreign territory (Canada/Mexico), future coordination of any base station transmitters shall be required to eliminate any harmful interference to operations in the adjacent foreign territory and to ensure continuance of equal access to the frequencies by both countries.
+special	255	This authorization requires that Nationwide Wireless Network Corp. (d/b/a NWN Corp.) shall construct a nationwide 50 kHz narrowband Personal Communications Services system that substantially uses the design and technology upon which the pioneer's preference award to Mobile Telecommunication Technologies Corporation was based. This condition expires upon meeting the five-year build-out requirement in 47 C.F.R. § 24.103(a).
+special	256	This authorization requires that Nationwide Wireless Network Corp. (d/b/a NWN Corp.)shall pay to the United States Treasury an amount equal to ninety (90) percent of the lowest winning bid for a nationwide narrowband PCS license or three million dollars ($3,000,000) less than the lowest winning bid for a nationwide narrowband PCS license, whichever is less, not later than thirty (30) days after the Memorandum Opinion and Order, FCC 94-187 (released July 13, 1994) and the order granting Mtel a pioneer's pr
+special	257	Notwithstanding the requirement of 47 C.F.R. § 24.103(a), this authorization requires that Nationwide Wireless Network Corp. (d/b/a NWN Corp.) construct base stations that serve 90 percent of the U.S. population within 10 years of initial license grant date.
+special	258	This authorization requires that Nationwide Wireless Network Corp. (d/b/a NWN Corp.) shall retain control of the license for at least three years from the initial license grant date or until the grantee has met the five-year build-out requirement of 47 C.F.R. § 24.103(a)(construction of base stations that provide coverage to a composite areas of 750,000 square kilometers or serve 37.5 percent of the U.S. population), whichever occurs first.
+special	259	Upon consummation of the transaction, all payment obligations that were imposed as a condition to the issuance of the license shall become the obligations of Cox Communications PCS, L.P. (to the extent such obligations have not previously been satisfied)and Cox Communications, Inc. shall be discharged from all such obligations.
+special	260	Grant of this assignment is expressly conditioned upon the Commission's decision regarding the March 13, 1997 Petition for Declaratory Ruling filed by Sprint Spectrum Partners and Sprint Spectrum, L.P. d/b/a Sprint PCS (CWD 97-6). Upon the assignment ofthe License by Cox to Cox PCS, and the consummation of the assignment of the License to Cox PCS, all payment obligations of Cox to the FCC that were imposed as a condition to the issuance of the License to Cox shall become obligations of Cox PCS (to the e
+special	261	Section 24.232 of the Commission's rules (47 C.F.R. § 24.232) is waived to allow the Broadband PCS base station located at Ulapalakua Ranch (N.Lat. 20° 39' 13"" W.Long. 156° 21' 54""), to be operated with a transmitting power exceeding 1640 Watts EIRP, sub"ject to the following conditions: (1) the transmitting power must not exceed 2345 Watts EIRP, (2) the antenna height above average terrain must not exceed 840 meters, (3) the half-power horizontal beamwidth must not exceed 10°, (4) the azimuth of the main
+special	262	This authorization requires that the licensee shall construct a 30 MHz broadband Personal Communications Services system on Frequency Block A (1850-1865 MHz/1930-1945 MHz) in the Los Angeles-San Diego MTA that substantially uses the design and technologyupon which the pioneer's preference award to the licensee was based. This condition expires upon meeting the five-year build-out requirement in 47 C.F.R. § 24.203(a).
+special	263	Grant of this license is without prejudice to any future enforcement action the Commission may determine is appropriate regarding the bidding activities of Puerto Rico Telephone Company in the D, E, and F block PCS auction.
+special	264	Grant of this license is without prejudice to any future enforcement action the Commission may determine appropriate regarding the bidding activities of Mercury PCS II, LLC in the D, E, and F block PCS auction.
+special	265	Section 24.132 (d) and (e) is waived to permit base stations located less than 200 kilometers (124 miles) from their licensed service area border to operate at a maximum power of 3500.
+special	266	This authorization is subject to the condition that the licensee shall comply with Section 24.833 of the Commission's Rules, 47 C.F.R. 24.833.
+special	267	This authorization is subject to the condition that the remaining balance of the winning bid amount will be paid in a lump sum within (5) business days following the award of this license.
+special	268	The personal communications service may operate with an effective radiated power not exceeding 3500 watts.
+special	269	This assignment of authorization is conditioned upon the Licensee complying with the payment obligations and procedures specified in the Payment Obligations Order, 11 FCC Rcd 12384 (1996) (to the extent such obligations have not previously been satisfied)
+special	270	Construction of base stations that provide coverage to a composite area of 750,000 sq. km. or serve 37.5% of the U.S. population must occur by the Five-year Build Out Date. Construction of base stations that provide coverage to a composite area of1,500,000 sq. km. or serve 75% of the U.S. population must occur by the Expiration Date.
+special	272	This authorization is subject to the condition that, in the event that systems using the same frequencies as granted herein are authorized in an adjacent foreign territory (Canada/United States), future coordination of any base station transmitters within72 km (45 miles) of the United States/Canada border shall be required to eliminate any harmful interference to operations in the adjacent foreign territory and to ensure continuance of equal access to the frequencies by both countries.
+special	273	Grant of this license is without prejudice to any future enforcement action the Commission may take.
+special	274	This authorization requires that the licensee shall retain control of the license for at least three years from the initial license grant date or until the grantee has met the five-year build-out requirement of 47 C.F.R. § 24.203(a).
+special	275	Grant of this license is subject to the conditions stated in the Memorandum Opinion and Order, DA 97-328 (rel. Feb. 14, 1997).
+special	276	This authorization is conditioned upon the full and timely payment of all monies due pursuant to Sections 1.2110 and 24.716 of the Commission's Rules and the terms of the Commission's installment plan as set forth in the Note and Security Agreement executed by the licensee. Failure to comply with this condition will result in the automatic cancellation of this authorization.
+special	277	This authorization is conditioned upon the full and timely payment of all monies due pursuant to Sections 1.2110 and 24.711 of the Commission's Rules and the terms of the Commission's installment plan as set forth in the Note and Security Agreement executed by the licensee. Failure to comply with this condition will result in the automatic cancellation of this authorization.
+special	278	This authorization is subject to the condition that the remaining balance of the winning bid amount will be paid in accordance with Part 1 of the Commission's rules, 47 C.F.R. Part 1.
+special	279	This authorization is subject to the condition that licensees provide ""substantial service"" to their service area within 10 years. 47 C.F.R. § 27.14(a). For a WCS licensee who offers fixed, point-to-point services, substantial service constitutes the con"struction of four permanent links per one million people in its licensed service area. For a WCS licensee who offers mobile services, substantial service is demonstrated by the licensee covering a minimum of 20 percent of the population of its licensed s
+special	1003	This Special Temporary Authorization may be terminated at the Bureau's discretion, without a hearing, if conditions warrant. Under no circumstances may the facility(ies) authorized herein become a hazard to air navigation or violate the terms of an international agreement or treaty. If an application for permanent authority is on file with the Commission, this action is taken without prejudice to that application. Post and/or retain a copy of this authorization as required by the Commission's Rules.
+special	1009	This authorization is conditioned on the licensee notifying the Commission of each transmitter site located within 120 km (75 miles) of the U.S.-Mexican border. Specifically, for each site within the border area, the licensee must file an application to modify its license in order to add the new transmitter to this authorization within 30 days of commencing operation. Information on these facilities will be provided to the Mexican government in compliance with the Protocol Concerning Use of the 929-93
+special	1035	Antenna structures for land, base and fixed stations authorized for operation at temporary unspecified locations may be erected without specific prior approval of the Commission where such antenna structures do not exceed a height of 60.96 meters (200 feet) above ground level; provided that the overall height of such antennas more than 6.10 meters (20 feet) above ground, including their supporting structures (whether natural formation or man-made), do not exceed any of the slope ratios set forth in Sectio
+special	1036	Antenna structures for land, base and fixed stations authorized for operation at temporary unspecified locations may be erected without specific prior approval of the Commission where such antenna structures do not exceed a height of 60.96 meters (200 feet) above ground level; provided that the overall height of such antennas more than 6.10 meters (20 feet) above ground, including their supporting structures (whether natural formation or man-made), do not exceed any of the slope ratios set forth in Sectio
+special	1077	Operation on this frequency is on a non-interference basis to Canadian operations and you must accept all interference from operations in Canada. Licensee is responsible for resolving any complaints of interference to Canadian systems arising from operations on this frequency, including, if necessary, cessation of such operations.
+special	3044	Operations under this license are subject to the terms of the Special Coordination Procedures between the FCC and Industry Canada as applicable.
+special	3045	Operation is proposed on any frequency where the limits of the proposed emission bandwidth do not exceed the proposed lower/upper frequency limits.
+special	3049	License reinstated since parent station was un-expired in CDBS
+special	3050	License reinstated since parent station was un-canceled in CDBS
+special	3051	Frequencies licensed between 1429 - 1432 MHz and operated within the Federal Government coordination area as specified in Rule 2.106 footnote US352 are on a secondary non-interference basis to Federal Government operations until January 1, 2004.
+special	4020	Grant of the request to update licensee name is conditioned on it not reflecting an assignment or transfer of control (see Rule 1.948); if an assignment or transfer occurred without proper notification or FCC approval, the grant is void and the station is licensed under the prior name.
+special	5046	Commission approval of this application and the licenses contained therein are subject to the conditions set forth in Part IV.E.2 of the Memorandum Opinion and Order, adopted on November 15, 2007 and released on November19, 2007, as adjusted to reflect twelve times the level of support that AT&T and Edge collectively were eligible to receive as competitive ETCs for the month of June 2007. See AT&T Inc. and Dobson Communications Corporation
+special	5049	This license has at least one frequency that is authorized on a Canadian primary channel, see Rule Section 90.619(c)(7). Any frequencies authorized on Canadian primary channels are on a secondary basis and are subject to the following conditions,
+special	5050	The licensee is authorized to continue operation on any channel or channels specified under this authorization until it receives written or electronic notice from a new licensee authorized under 47 C.F.R. § 90.615 or 47 C.F.R. § 90.617(g) of the date thatthe new licensee intends to activate the channel(s) for testing or commencement of operations. Provided it has received timely notice, the licensee must cease operation by the intended date and on the channel(s) specified in the notice to the extent
+special	5052	Prior to commencing operations on any channel or channels specified under this authorization, the licensee must provide at least 60 days written or electronic notice to Sprint Nextel Corporation that it intends to activate the channel(s) for testing orcommencement of operations. Sprint Nextel must cease operation on the channel(s) specified in the notice by the intended date to the extent necessary to comply with the co-channel spacing requirements of § 90.621(b), after which the licensee may
+special	5080	License renewal granted on a conditional basis, subject to the outcome of FCC proceeding WT Docket No. 10-112 (see FCC 10-86, paras. 113 and 126).
+special	5081	Emission designators with bandwidths greater than 11.25 kHz listed on this license have been certified to meet the efficiency standard limitations listed under Rule 90.209(b)(6).
+special	5101	This operation uses equipment which trunk multiple channels within a single assigned frequency's bandwidth and satisfies the efficiency standard under Rule §90.209(b)(6).
+special	5104	Pursuant to 101.147(r) and the Commission's actions in IB Docket No. 98-172, operations are on a secondary basis, are not entitled to protection from fixed-satellite service operations,and must not cause unacceptable interference to fixed-satellite service station operations.
+special	5105	This operation uses equipment which trunk multiple channels within a single assigned frequency's bandwidth and meets the adjacent channel power limits specified in Rule §90.221.
+special	5107	Temporary operations are authorized on a secondary basis and must protect all exclusive or centralized trunked licensees pursuant to Rule § 90.187, regardless of whether the temporary operations were authorized before or after the exclusive or centralizedtrunked licensee
+special	5109	All radio operations on a Mexico Primary channel within 110 km of the U.S./Mexico border are secondary to Mexico operations pursuant to international agreement Protocol 3 Article III par 4(d), Rule §90.619(a).
+special	5118	Grant of FB8 status is conditional on licensee meeting loading requirement. The Commission may, without notice or hearing, change the station class code to remove the protection status of FB8 facilities based on the loading/operational status of the facilities at construction deadline.

@@ -1,1 +1,8 @@
+target/
+*.zip
+*.part
+*.db
+*.db.new
+*.jar
 creds.json
+.DS_Store

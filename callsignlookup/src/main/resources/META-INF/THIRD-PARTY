@@ -1,0 +1,13 @@
+callsign-lookup.jar includes the following third-party software.
+
+Xerial SQLite JDBC driver (org.xerial:sqlite-jdbc 3.55.0.0)
+  https://github.com/xerial/sqlite-jdbc
+  Apache License 2.0. Its license text is in this jar under
+  META-INF/maven/org.xerial/sqlite-jdbc/LICENSE.
+
+  Parts derived from SqliteJDBC by David Crawshaw (Zentus), BSD-style license:
+  META-INF/maven/org.xerial/sqlite-jdbc/LICENSE.zentus.
+
+SQLite, compiled into the native libraries of the driver
+  https://sqlite.org/copyright.html
+  Public domain.
