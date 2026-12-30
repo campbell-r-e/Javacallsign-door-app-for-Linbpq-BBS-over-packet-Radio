@@ -78,21 +78,38 @@ Add `--all` to include expired and canceled licenses.
 Plain ASCII, lines of at most 78 characters, no color or cursor control. There
 is no county search: the amateur files have no county.
 
+`--width N` (40 to 132, default 78) sets the line width, for the door and for
+searches by hand. Below 78, a result that does not fit continues on an indented
+line, so class, city, state and status are never cut off; a page is still five
+results. At 78 and wider a result is one line and a very long name is
+shortened.
+
 Options: `--idle SECONDS` (default 300, 0 for none) drops a silent caller.
 `--callsign-first` treats the first line as the caller's call sign.
 
 ## LinBPQ door
 
-**Not tested on a live node.** This follows LinBPQ's own
+**Tried in a closed lab, not on a live node or a real radio** (see Tested).
+It follows LinBPQ's own
 [applications interface](https://www.cantab.net/users/john.wiseman/Documents/LinBPQ%20Applications%20Interface.html)
 page, which starts programs through inetd. LinBPQ sends the caller's call sign
 as the first line unless `NOCALL` is set, so use `--callsign-first`.
 
-In the Telnet port section of `bpq32.cfg`, list a TCP port, and add an
-application line (this assumes the Telnet port is port 2; `HOST 0` is the first
-port in `CMDPORT`):
+In `bpq32.cfg`, give the Telnet port a `CMDPORT` line and add an application
+line. Here the Telnet port is port 2, and `HOST 0` is the first port in
+`CMDPORT`. The `S` returns the caller to the node afterward.
 
-    CMDPORT 63010
+    PORT
+     PORTNUM=2
+     ID=Telnet
+     DRIVER=Telnet
+     CONFIG
+     TCPPORT=8010
+     CMDPORT 63010
+     MAXSESSIONS=10
+     USER=yourname,yourpassword,YOURCALL
+    ENDPORT
+
     APPLICATION 1,CALL,C 2 HOST 0 S
 
 `/etc/services`:
@@ -101,10 +118,13 @@ port in `CMDPORT`):
 
 `/etc/inetd.conf` (one line; `linbpq` is the user LinBPQ runs as):
 
-    callsign stream tcp nowait linbpq /usr/bin/java java -Xmx64m -jar /opt/callsign/callsign-lookup.jar --data /var/lib/callsign door --callsign-first
+    127.0.0.1:callsign stream tcp nowait linbpq /usr/bin/java java -Xmx64m -jar /opt/callsign/callsign-lookup.jar --data /var/lib/callsign door --callsign-first --width 40
 
-Then restart inetd. That port gives the door to anyone who can connect to it,
-so do not let it be reached from outside the machine.
+Then restart inetd and LinBPQ. A caller types `CALL` at the node. Leave out
+`--width 40` if your callers have 80 column screens.
+
+The `127.0.0.1:` in front keeps other machines from reaching the door directly.
+It is the form openbsd-inetd takes; check yours if you use another inetd.
 
 ## Exit codes
 
@@ -153,7 +173,7 @@ This is the one thing the door writes.
 
 ## Tested
 
-- 38 automated tests (`mvn ... package` runs them) with made-up data and a web
+- 42 automated tests (`mvn ... package` runs them) with made-up data and a web
   server on the same machine.
 - `install-schedule` with real cron in Alpine and Debian containers: added,
   run by cron, removed. The systemd unit files pass `systemd-analyze verify`,
@@ -163,7 +183,14 @@ This is the one thing the door writes.
   licenses, every table loaded with no rows skipped, database 1.24 GB, peak
   memory of the Java process about 250 MB or less. Each kind of search took
   under 2 seconds with the database not yet cached and under 1 second after.
-- Not tested: a live LinBPQ node, a radio link, a screen reader.
+- The LinBPQ setup above, in a container with no network: LinBPQ 6.0.26.1,
+  openbsd-inetd, Java 17 and made-up data. One caller came in over AX.25 on a
+  simulated radio (two Dire Wolf modems joined by software) and one by telnet.
+  The call sign arrived, commands and paging worked at width 40 (and, by
+  telnet, 78), `B` returned the caller to the node, and the door process ended
+  when the caller disconnected or dropped. LinBPQ turned the line endings into
+  what each caller uses (CR on the air, CR LF by telnet).
+- Not tested: a live LinBPQ node, a real radio, a screen reader.
 
 ## License
 
