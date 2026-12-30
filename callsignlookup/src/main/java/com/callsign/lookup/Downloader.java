@@ -120,7 +120,8 @@ final class Downloader {
         connection.setReadTimeout(timeoutMillis);
         connection.setUseCaches(false);
         connection.setRequestProperty("User-Agent", USER_AGENT);
-        connection.setRequestProperty("Accept-Encoding", "identity");
+        // data.fcc.gov answers 403 to "Accept-Encoding: identity", so that header is never sent.
+        connection.setRequestProperty("Accept", "*/*");
         return connection;
     }
 
