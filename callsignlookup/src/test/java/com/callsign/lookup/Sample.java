@@ -118,8 +118,12 @@ final class Sample {
 
     /** Feeds {@code typed} to a door and returns everything it sent. */
     static String door(Path dir, String typed, boolean callsignFirst) {
+        return door(dir, typed, callsignFirst, Text.WIDTH);
+    }
+
+    static String door(Path dir, String typed, boolean callsignFirst, int width) {
         ByteArrayOutputStream sent = new ByteArrayOutputStream();
-        Commands commands = new Commands(new DataDir(dir), java.time.Clock.systemUTC(), 20);
+        Commands commands = new Commands(new DataDir(dir), java.time.Clock.systemUTC(), 20, width);
         LineInput input = new LineInput(new ByteArrayInputStream(typed.getBytes(StandardCharsets.UTF_8)), 0);
         new Door(commands, input, new PrintStream((OutputStream) sent, true)).run(callsignFirst);
         return sent.toString(StandardCharsets.UTF_8);

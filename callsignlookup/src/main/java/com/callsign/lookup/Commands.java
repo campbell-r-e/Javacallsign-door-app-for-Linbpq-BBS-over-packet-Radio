@@ -33,14 +33,38 @@ final class Commands {
             "Put ALL first to include expired and canceled licenses.",
             "M more, H help, B bye.");
 
+    /** The same for terminals too narrow for the lines above; all of it fits in 40 columns. */
+    static final List<String> NARROW_HELP = List.of(
+            "Type a call sign (W1AW), or part of",
+            "one with * or ? (W1A*).",
+            "FULL W1AW     every FCC field",
+            "NAME SMITH, JOHN    or NAME SMI*",
+            "CITY NEWINGTON, CT",
+            "ZIP 06111",
+            "CLUB words    or CLUB 06111,",
+            "    CLUB CT, CLUB NEWINGTON, CT",
+            "OLD CALL      who held a former call",
+            "ALL first adds expired and canceled.",
+            "M more, H help, B bye.");
+
     private final DataDir dir;
     private final Clock clock;
     private final int querySeconds;
+    private final int width;
 
     Commands(DataDir dir, Clock clock, int querySeconds) {
+        this(dir, clock, querySeconds, Text.WIDTH);
+    }
+
+    Commands(DataDir dir, Clock clock, int querySeconds, int width) {
+        this.width = width;
         this.dir = dir;
         this.clock = clock;
         this.querySeconds = querySeconds;
+    }
+
+    int width() {
+        return width;
     }
 
     /** The age of the data in one line, or null when there is none yet. */
@@ -60,7 +84,8 @@ final class Commands {
         String verb = words[0].toUpperCase(Locale.ROOT);
         String rest = words[1];
         if (verb.isEmpty() || verb.equals("H") || verb.equals("HELP") || verb.equals("?")) {
-            return new Reply(List.of(), HELP, TEXT_PAGE, true);
+            boolean fits = HELP.stream().allMatch(line -> line.length() <= width);
+            return new Reply(List.of(), fits ? HELP : NARROW_HELP, TEXT_PAGE, true);
         }
         if (!Files.exists(dir.database())) {
             return say("No FCC data yet. The sysop must run the update.");
@@ -95,8 +120,8 @@ final class Commands {
         return CALL.matcher(word).matches() && word.chars().anyMatch(c -> Character.isDigit(c) || c == '*');
     }
 
-    private static Reply say(String line) {
-        return new Reply(List.of(), Text.wrap(line), TEXT_PAGE, false);
+    private Reply say(String line) {
+        return new Reply(List.of(), Text.wrap(line, width), TEXT_PAGE, false);
     }
 
     private static boolean badCall(String call) {
@@ -126,26 +151,26 @@ final class Commands {
             return none(all);
         }
         Match match = result.matches().get(0);
-        List<String> lines = new ArrayList<>(full ? Formatter.full(search, match) : Formatter.record(search, match));
+        List<String> lines = new ArrayList<>(full ? Formatter.full(search, match, width) : Formatter.record(search, match, width));
         int older = result.matches().size() - 1;
         if (older > 0 && full) {
             for (Match other : result.matches().subList(1, result.matches().size())) {
                 lines.add("");
-                lines.addAll(Formatter.full(search, other));
+                lines.addAll(Formatter.full(search, other, width));
             }
         } else if (older > 0) {
-            lines.add(older + " older record(s): ALL FULL " + Text.ascii(match.call()));
+            lines.addAll(Text.wrap(older + " older record(s): ALL FULL " + Text.ascii(match.call()), width));
         } else if (!full) {
-            lines.add("FULL " + Text.ascii(match.call()) + " shows every field.");
+            lines.addAll(Text.wrap("FULL " + Text.ascii(match.call()) + " shows every field.", width));
         }
         return new Reply(List.of(), lines, TEXT_PAGE, true);
     }
 
-    private static Reply none(boolean all) {
+    private Reply none(boolean all) {
         return say(all ? "No match." : "No active license matches. Put ALL first for expired or canceled.");
     }
 
-    private static Reply list(Search.Result result, boolean all) {
+    private Reply list(Search.Result result, boolean all) {
         int count = result.matches().size();
         if (count == 0) {
             return none(all);
@@ -153,7 +178,8 @@ final class Commands {
         String header = result.truncated()
                 ? "Over " + count + " matches; showing " + count + " of them. Narrow the search."
                 : count == 1 ? "1 match." : count + " matches.";
-        return new Reply(Text.wrap(header), result.matches().stream().map(Formatter::line).toList(),
+        return new Reply(Text.wrap(header, width),
+                result.matches().stream().map(m -> Formatter.entry(m, width)).toList(),
                 LIST_PAGE, true);
     }
 

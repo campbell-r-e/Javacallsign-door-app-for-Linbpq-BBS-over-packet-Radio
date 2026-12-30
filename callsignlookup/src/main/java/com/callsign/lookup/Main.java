@@ -33,6 +33,7 @@ public final class Main {
             "  full CALL, name ..., city ..., zip ..., club ..., old CALL   (add --all",
             "      to include expired and canceled licenses)",
             "  door [--callsign-first] [--idle SECONDS]",
+            "      --width N sets the line width of searches and the door (40-132, 78)",
             "  update [--if-due] [--file ZIP] [--keep-zip] [--url URL] [--min-licenses N]",
             "  install-schedule [--remove] [--yes] [--method systemd|cron|launchd]",
             "  version, help",
@@ -72,6 +73,7 @@ public final class Main {
         private boolean remove;
         private boolean yes;
         private int idleSeconds = 300;
+        private int width = Text.WIDTH;
 
         Arguments(String[] args) {
             for (int i = 0; i < args.length; i++) {
@@ -82,6 +84,7 @@ public final class Main {
                     case "--min-licenses" -> settings.minLicenses = Long.parseLong(value(args, ++i));
                     case "--method" -> method = value(args, ++i);
                     case "--idle" -> idleSeconds = Integer.parseInt(value(args, ++i));
+                    case "--width" -> width = width(value(args, ++i));
                     case "--keep-zip" -> settings.keepZip = true;
                     case "--all" -> all = true;
                     case "--if-due" -> ifDue = true;
@@ -103,6 +106,15 @@ public final class Main {
                 throw new IllegalArgumentException(args[i - 1] + " needs a value");
             }
             return args[i];
+        }
+
+        private static int width(String value) {
+            int width = value.matches("\\d{1,3}") ? Integer.parseInt(value) : 0;
+            if (width < Text.MIN_WIDTH || width > Text.MAX_WIDTH) {
+                throw new IllegalArgumentException(
+                        "--width must be from " + Text.MIN_WIDTH + " to " + Text.MAX_WIDTH);
+            }
+            return width;
         }
 
         private DataDir dir() {
@@ -141,7 +153,7 @@ public final class Main {
         }
 
         private Commands commands() {
-            return new Commands(dir(), Clock.systemDefaultZone(), 20);
+            return new Commands(dir(), Clock.systemDefaultZone(), 20, width);
         }
 
         private int lookup(String query, PrintStream out) {
@@ -152,7 +164,7 @@ public final class Main {
             String age = commands.dataAge();
             Commands.Reply reply = commands.answer(all ? "ALL " + query : query);
             if (age != null) {
-                out.println(age);
+                Text.wrap(age, width).forEach(out::println);
             }
             reply.header().forEach(out::println);
             reply.lines().forEach(out::println);

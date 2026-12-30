@@ -27,12 +27,12 @@ final class Door {
             if (caller == null) {
                 return;
             }
-            say("Hello " + caller.replaceAll("[^A-Za-z0-9/-]", "").toUpperCase(Locale.ROOT));
+            wrapped("Hello " + caller.replaceAll("[^A-Za-z0-9/-]", "").toUpperCase(Locale.ROOT));
         }
         say("FCC amateur license lookup");
         String age = commands.dataAge();
         if (age != null) {
-            say(age);
+            wrapped(age);
         }
         say(PROMPT);
         // Output errors mean the caller has gone.
@@ -67,8 +67,15 @@ final class Door {
         pending.subList(0, shown).forEach(this::say);
         pending = pending.subList(shown, pending.size());
         if (!pending.isEmpty()) {
-            say(pending.size() + " more lines. M for more.");
+            // An entry of a narrow list may be more than one line.
+            long lines = pending.stream().mapToLong(entry -> entry.lines().count()).sum();
+            // Only an empty string has no lines, and it is still sent as one.
+            say(Math.max(lines, pending.size()) + " more lines. M for more.");
         }
+    }
+
+    private void wrapped(String text) {
+        Text.wrap(text, commands.width()).forEach(this::say);
     }
 
     private void say(String line) {

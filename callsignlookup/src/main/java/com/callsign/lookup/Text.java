@@ -10,7 +10,10 @@ import java.util.Locale;
 
 /** Plain ASCII lines no wider than a packet terminal. */
 final class Text {
+    /** The default line width, and the range --width allows. */
     static final int WIDTH = 78;
+    static final int MIN_WIDTH = 40;
+    static final int MAX_WIDTH = 132;
     private static final int STALE_DAYS = 30;
 
     private Text() {}
@@ -34,13 +37,17 @@ final class Text {
         return out.toString().strip();
     }
 
-    /** Breaks at spaces into lines of at most {@link #WIDTH}; continuation lines are indented. */
-    static List<String> wrap(String text) {
+    /** Breaks at spaces into lines of at most {@code width}; continuation lines are indented. */
+    static List<String> wrap(String text, int width) {
+        return wrap(text, width, "");
+    }
+
+    /** As {@link #wrap(String, int)}, with {@code indent} before the first line too. */
+    static List<String> wrap(String text, int width, String indent) {
         List<String> lines = new ArrayList<>();
         String rest = text;
-        String indent = "";
-        while (indent.length() + rest.length() > WIDTH) {
-            int room = WIDTH - indent.length();
+        while (indent.length() + rest.length() > width) {
+            int room = width - indent.length();
             int cut = rest.lastIndexOf(' ', room);
             if (cut <= 0) {
                 cut = room;
