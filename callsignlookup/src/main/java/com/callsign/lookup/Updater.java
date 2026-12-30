@@ -119,7 +119,7 @@ final class Updater {
         if (!Files.isRegularFile(file)) {
             throw new IOException("No such file: " + file);
         }
-        requireSpace(unpackedSize(file) * 13 / 10);
+        requireSpace(unpackedSize(file) * 2);
         install(file, Loader.dateOf(Files.getLastModifiedTime(file)));
         state.loaded = "";
         return Outcome.UPDATED;
@@ -139,12 +139,12 @@ final class Updater {
         if (!kept) {
             long already = Files.exists(dir.partial()) ? Files.size(dir.partial()) : 0;
             long database = haveDatabase ? Files.size(dir.database()) * 11 / 10 : 0;
-            requireSpace(remote.length() - already + Math.max(database, remote.length() * 6));
+            requireSpace(remote.length() - already + Math.max(database, remote.length() * 8));
             log("Downloading " + remote.length() + " bytes dated " + remote.lastModified());
             zip = downloader.fetch(remote, dir);
             Files.writeString(zipInfo(), remote.key());
         }
-        requireSpace(unpackedSize(zip) * 13 / 10);
+        requireSpace(unpackedSize(zip) * 2);
         LocalDate published = LocalDate.from(DateTimeFormatter.RFC_1123_DATE_TIME.parse(remote.lastModified()));
         install(zip, published);
         state.loaded = remote.key();

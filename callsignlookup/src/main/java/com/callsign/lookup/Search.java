@@ -15,26 +15,14 @@ import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Stream;
 
 /** The searches. Caller input only ever reaches SQL as a bound parameter. */
 final class Search implements AutoCloseable {
     static final int MAX_MATCHES = 1000;
     private static final String PREFIX_END = "\uffff";
 
-    private static final String COLUMNS = "SELECT h.unique_system_identifier, h.call_sign, e.entity_name,"
-            + " e.first_name, e.mi, e.last_name, e.suffix, a.operator_class, e.city, e.state, h.license_status";
-    private static final String HD_JOIN = " JOIN HD h ON h.unique_system_identifier = e.unique_system_identifier";
-    private static final String AM_JOIN =
-            " LEFT JOIN AM a ON a.unique_system_identifier = h.unique_system_identifier";
-    private static final String EN_JOIN = " LEFT JOIN EN e ON e.unique_system_identifier ="
-            + " h.unique_system_identifier AND e.entity_type = 'L'";
-    /** CROSS JOIN makes SQLite start from the indexed table named first. */
-    private static final String FROM_HD = " FROM HD h" + EN_JOIN + AM_JOIN;
-    private static final String FROM_EN = " FROM EN e CROSS" + HD_JOIN + AM_JOIN;
-    private static final String FROM_AM = " FROM AM a CROSS JOIN HD h ON h.unique_system_identifier ="
-            + " a.unique_system_identifier" + EN_JOIN;
-
+    private static final String SELECT = "SELECT id, call_sign, name, operator_class, city, state, status,"
+            + " last_name, first_name FROM found WHERE ";
     /** Matches, and whether there were more than the limit. */
     record Result(List<Match> matches, boolean truncated) {}
 
@@ -55,10 +43,10 @@ final class Search implements AutoCloseable {
         String call = pattern.toUpperCase(java.util.Locale.ROOT);
         int wildcard = firstWildcard(call);
         if (wildcard == call.length()) {
-            return run(FROM_HD, "h.call_sign = ?", all, byCallOrder(), call);
+            return run("call_sign = ?", all, byCallOrder(), call);
         }
         String prefix = call.substring(0, wildcard);
-        return run(FROM_HD, "h.call_sign >= ? AND h.call_sign < ? AND h.call_sign GLOB ?", all, byCallOrder(),
+        return run("call_sign >= ? AND call_sign < ? AND call_sign GLOB ?", all, byCallOrder(),
                 prefix, prefix + PREFIX_END, glob(call));
     }
 
@@ -81,52 +69,50 @@ final class Search implements AutoCloseable {
         String where;
         if (last.endsWith("*")) {
             String prefix = last.substring(0, last.length() - 1);
-            where = "e.last_name >= ? AND e.last_name < ?";
+            where = "last_name >= ? AND last_name < ?";
             values.add(prefix);
             values.add(prefix + PREFIX_END);
         } else {
-            where = "e.last_name = ?";
+            where = "last_name = ?";
             values.add(last);
         }
         if (!first.isEmpty()) {
-            where += " AND e.first_name >= ? AND e.first_name < ?";
+            where += " AND first_name >= ? AND first_name < ?";
             values.add(first);
             values.add(first + PREFIX_END);
         }
-        return run(FROM_EN, where + " AND e.entity_type = 'L'", all,
-                Comparator.comparing(Match::name, String.CASE_INSENSITIVE_ORDER).thenComparing(Match::call),
-                values.toArray(String[]::new));
+        return run(where, all, Comparator.comparing(Match::sortName, String.CASE_INSENSITIVE_ORDER)
+                .thenComparing(Match::call), values.toArray(String[]::new));
     }
 
     Result byCity(String city, String state, boolean all) throws SQLException {
-        return run(FROM_EN, "e.state = ? AND e.city = ? AND e.entity_type = 'L'", all, byCallOrder(), state, city);
+        return run("state = ? AND city = ?", all, byCallOrder(), state, city);
     }
 
     Result byZip(String zip, boolean all) throws SQLException {
-        return run(FROM_EN, "e.zip_code >= ? AND e.zip_code < ? AND e.entity_type = 'L'", all, byCallOrder(),
-                zip, zip + PREFIX_END);
+        return run("zip_code >= ? AND zip_code < ?", all, byCallOrder(), zip, zip + PREFIX_END);
     }
 
-    private static final String CLUB = "e.applicant_type_code = 'B' AND e.entity_type = 'L'";
+    private static final String CLUB = "club = 1";
 
     Result clubsByName(String words, boolean all) throws SQLException {
-        return run(FROM_EN, CLUB + " AND instr(lower(e.entity_name), lower(?)) > 0", all, byCallOrder(), words);
+        return run(CLUB + " AND instr(lower(name), lower(?)) > 0", all, byCallOrder(), words);
     }
 
     /** {@code city} may be empty, for every club in the state. */
     Result clubsByPlace(String city, String state, boolean all) throws SQLException {
         return city.isEmpty()
-                ? run(FROM_EN, CLUB + " AND e.state = ?", all, byCallOrder(), state)
-                : run(FROM_EN, CLUB + " AND e.state = ? AND e.city = ?", all, byCallOrder(), state, city);
+                ? run(CLUB + " AND state = ?", all, byCallOrder(), state)
+                : run(CLUB + " AND state = ? AND city = ?", all, byCallOrder(), state, city);
     }
 
     Result clubsByZip(String zip, boolean all) throws SQLException {
-        return run(FROM_EN, "e.zip_code >= ? AND e.zip_code < ? AND " + CLUB, all, byCallOrder(), zip,
-                zip + PREFIX_END);
+        // The + keeps SQLite to the small club index rather than the ZIP code one.
+        return run(CLUB + " AND +zip_code >= ? AND +zip_code < ?", all, byCallOrder(), zip, zip + PREFIX_END);
     }
 
     Result byPreviousCall(String call, boolean all) throws SQLException {
-        return run(FROM_AM, "a.previous_callsign = ?", all, byCallOrder(), call);
+        return run("previous_callsign = ?", all, byCallOrder(), call);
     }
 
     private static Comparator<Match> byCallOrder() {
@@ -135,9 +121,9 @@ final class Search implements AutoCloseable {
                 .thenComparing(Match::id, Comparator.reverseOrder());
     }
 
-    private Result run(String from, String where, boolean all, Comparator<Match> order, String... values)
+    private Result run(String where, boolean all, Comparator<Match> order, String... values)
             throws SQLException {
-        String sql = COLUMNS + from + " WHERE " + where + (all ? "" : " AND h.license_status = 'A'")
+        String sql = SELECT + where + (all ? "" : " AND status = 'A'")
                 + " LIMIT " + (MAX_MATCHES + 1);
         List<Match> matches = new ArrayList<>();
         try (PreparedStatement query = db.prepareStatement(sql)) {
@@ -159,16 +145,10 @@ final class Search implements AutoCloseable {
     }
 
     private static Match match(ResultSet row) throws SQLException {
-        String person = Stream.of(row.getString("first_name"), row.getString("mi"), row.getString("last_name"),
-                        row.getString("suffix"))
-                .filter(part -> part != null)
-                .reduce((a, b) -> a + " " + b)
-                .orElse("");
-        String entity = row.getString("entity_name");
-        return new Match(row.getLong("unique_system_identifier"), orEmpty(row.getString("call_sign")),
-                person.isEmpty() ? orEmpty(entity) : person, orEmpty(row.getString("operator_class")),
-                orEmpty(row.getString("city")), orEmpty(row.getString("state")),
-                orEmpty(row.getString("license_status")));
+        return new Match(row.getLong("id"), orEmpty(row.getString("call_sign")), orEmpty(row.getString("name")),
+                orEmpty(row.getString("operator_class")), orEmpty(row.getString("city")),
+                orEmpty(row.getString("state")), orEmpty(row.getString("status")),
+                orEmpty(row.getString("last_name")) + " " + orEmpty(row.getString("first_name")));
     }
 
     private static String orEmpty(String value) {

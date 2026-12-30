@@ -44,16 +44,42 @@ final class Loader {
     private static final Pattern CREATED =
             Pattern.compile("File Creation Date:\\s*\\w{3}\\s+(\\w{3})\\s+(\\d+)\\s+[\\d:]+\\s+\\w+\\s+(\\d{4})");
     private static final Pattern DAT = Pattern.compile("(?:.*/)?([A-Za-z0-9]{2})\\.dat", Pattern.CASE_INSENSITIVE);
+    /**
+     * One narrow row per license with just what a search needs, stored in call sign order. A caller's
+     * search then reads neighboring pages instead of jumping about three large tables, which on a slow
+     * disk is the difference between a second and half a minute.
+     */
+    private static final List<String> SEARCH_TABLE = List.of(
+            "CREATE TABLE found (id INTEGER, call_sign TEXT COLLATE NOCASE, status TEXT, name TEXT,"
+                    + " last_name TEXT COLLATE NOCASE, first_name TEXT COLLATE NOCASE, operator_class TEXT,"
+                    + " city TEXT COLLATE NOCASE, state TEXT COLLATE NOCASE, zip_code TEXT, club INTEGER,"
+                    + " previous_callsign TEXT COLLATE NOCASE)",
+            "INSERT INTO found SELECT h.unique_system_identifier, h.call_sign, h.license_status,"
+                    + " coalesce(nullif(trim(coalesce(e.first_name || ' ', '') || coalesce(e.mi || ' ', '')"
+                    + " || coalesce(e.last_name || ' ', '') || coalesce(e.suffix, '')), ''), e.entity_name),"
+                    + " e.last_name, e.first_name, a.operator_class, e.city, e.state, e.zip_code,"
+                    + " CASE WHEN e.applicant_type_code = 'B' THEN 1 END, a.previous_callsign"
+                    + " FROM HD h LEFT JOIN EN e ON e.unique_system_identifier = h.unique_system_identifier"
+                    + " AND e.entity_type = 'L'"
+                    + " LEFT JOIN AM a ON a.unique_system_identifier = h.unique_system_identifier"
+                    + " ORDER BY h.call_sign",
+            "CREATE INDEX found_call ON found(call_sign)",
+            // These hold every column a result line shows, for active licenses (the usual search).
+            // A search that includes expired ones reads the whole narrow table instead.
+            "CREATE INDEX found_name ON found(last_name, first_name, call_sign, id, name, operator_class,"
+                    + " city, state, status) WHERE status = 'A'",
+            "CREATE INDEX found_city ON found(state, city, call_sign, id, name, operator_class, status,"
+                    + " last_name, first_name) WHERE status = 'A'",
+            "CREATE INDEX found_zip ON found(zip_code, call_sign, id, name, operator_class, city, state,"
+                    + " status, last_name, first_name) WHERE status = 'A'",
+            "CREATE INDEX found_club ON found(state, city, call_sign, id, name, operator_class, status,"
+                    + " zip_code, last_name, first_name, club) WHERE club = 1",
+            "CREATE INDEX found_previous ON found(previous_callsign) WHERE previous_callsign IS NOT NULL");
+    /** For showing one license in full. */
     private static final List<String> INDEXES = List.of(
-            "CREATE INDEX hd_call ON HD(call_sign)",
             "CREATE INDEX hd_id ON HD(unique_system_identifier)",
             "CREATE INDEX en_id ON EN(unique_system_identifier)",
-            "CREATE INDEX en_name ON EN(last_name, first_name)",
-            "CREATE INDEX en_city ON EN(state, city)",
-            "CREATE INDEX en_zip ON EN(zip_code)",
-            "CREATE INDEX en_club ON EN(state, city) WHERE applicant_type_code = 'B'",
             "CREATE INDEX am_id ON AM(unique_system_identifier)",
-            "CREATE INDEX am_previous ON AM(previous_callsign) WHERE previous_callsign IS NOT NULL",
             "CREATE INDEX co_id ON CO(unique_system_identifier)",
             "CREATE INDEX hs_id ON HS(unique_system_identifier)",
             "CREATE INDEX la_id ON LA(unique_system_identifier)",
@@ -121,6 +147,9 @@ final class Loader {
             try (Statement statement = db.createStatement()) {
                 for (String index : INDEXES) {
                     statement.execute(index);
+                }
+                for (String step : SEARCH_TABLE) {
+                    statement.execute(step);
                 }
             }
             if (expected.isEmpty()) {
