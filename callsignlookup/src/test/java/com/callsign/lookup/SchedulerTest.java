@@ -23,6 +23,7 @@ class SchedulerTest {
 
     private String crontab = "0 0 * * * other-job\n";
     private int listStatus;
+    private int enableStatus;
     private final List<String> commands = new ArrayList<>();
     private final ByteArrayOutputStream out = new ByteArrayOutputStream();
 
@@ -35,7 +36,7 @@ class SchedulerTest {
             if (command.equals(List.of("crontab", "-"))) {
                 crontab = input;
             }
-            return new Scheduler.Result(0, "");
+            return new Scheduler.Result(command.contains("enable") ? enableStatus : 0, "no user bus");
         };
         return new Scheduler(home, Path.of("/j ava/bin/java"), Path.of("/opt/it's/callsign-lookup.jar"),
                 Path.of("/srv/100%"), runner, new PrintStream(out, true), 17);
@@ -79,6 +80,15 @@ class SchedulerTest {
         scheduler().remove();
         assertFalse(Files.exists(service));
         assertFalse(Files.exists(agent));
+    }
+
+    @Test
+    void aRefusedTimerLeavesNoFiles() {
+        enableStatus = 1;
+        org.junit.jupiter.api.Assertions.assertThrows(IOException.class,
+                () -> scheduler().install(Scheduler.Method.SYSTEMD, true, typed("")));
+        assertFalse(Files.exists(home.resolve(".config/systemd/user/callsign-lookup-update.timer")));
+        assertFalse(Files.exists(home.resolve(".config/systemd/user/callsign-lookup-update.service")));
     }
 
     @Test

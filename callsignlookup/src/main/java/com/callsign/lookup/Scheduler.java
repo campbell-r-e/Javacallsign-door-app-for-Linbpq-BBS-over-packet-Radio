@@ -111,8 +111,15 @@ final class Scheduler {
                 Files.createDirectories(unit(".timer").getParent());
                 Files.writeString(unit(".service"), service());
                 Files.writeString(unit(".timer"), timer());
-                require(runner.run(List.of("systemctl", "--user", "daemon-reload"), ""));
-                require(runner.run(List.of("systemctl", "--user", "enable", "--now", UNIT + ".timer"), ""));
+                try {
+                    require(runner.run(List.of("systemctl", "--user", "daemon-reload"), ""));
+                    require(runner.run(List.of("systemctl", "--user", "enable", "--now", UNIT + ".timer"), ""));
+                } catch (IOException e) {
+                    // Leave nothing half installed behind.
+                    Files.delete(unit(".timer"));
+                    Files.delete(unit(".service"));
+                    throw e;
+                }
                 out.println("Added. To have it run while you are logged out: loginctl enable-linger");
             }
             case LAUNCHD -> {
@@ -125,7 +132,12 @@ final class Scheduler {
                 Files.createDirectories(agent().getParent());
                 Files.writeString(agent(), plist());
                 runner.run(List.of("launchctl", "unload", agent().toString()), "");
-                require(runner.run(List.of("launchctl", "load", "-w", agent().toString()), ""));
+                try {
+                    require(runner.run(List.of("launchctl", "load", "-w", agent().toString()), ""));
+                } catch (IOException e) {
+                    Files.delete(agent());
+                    throw e;
+                }
                 out.println("Added.");
             }
             default -> {

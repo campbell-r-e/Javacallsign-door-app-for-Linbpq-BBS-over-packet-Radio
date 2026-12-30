@@ -195,7 +195,14 @@ public final class Main {
                     ? scheduler.detect(System.getProperty("os.name"))
                     : Scheduler.Method.valueOf(method.toUpperCase(Locale.ROOT));
             BufferedReader answers = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
-            return scheduler.install(chosen, yes, answers) ? OK : NOT_SCHEDULED;
+            try {
+                return scheduler.install(chosen, yes, answers) ? OK : NOT_SCHEDULED;
+            } catch (IOException e) {
+                out.println(Text.ascii(e.getMessage()));
+                out.println("Nothing was scheduled. To do it by hand, add this to your crontab:");
+                out.println(scheduler.cronLine());
+                return NOT_SCHEDULED;
+            }
         }
     }
 }

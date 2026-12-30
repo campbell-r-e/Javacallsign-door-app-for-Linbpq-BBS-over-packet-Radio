@@ -100,7 +100,7 @@ final class Updater {
             if (e instanceof BadDataException || e instanceof ZipException) {
                 Files.deleteIfExists(dir.zip());
             }
-            log("Update failed: " + e.getMessage());
+            log("Update failed: " + e.getClass().getSimpleName() + ": " + e.getMessage());
             // A file the sysop names by hand says nothing about when to try the download again.
             if (file == null) {
                 state.failures++;
