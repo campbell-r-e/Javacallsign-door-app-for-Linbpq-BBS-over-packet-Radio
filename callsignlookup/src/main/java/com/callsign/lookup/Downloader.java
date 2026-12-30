@@ -20,7 +20,7 @@ final class Downloader {
         }
     }
 
-    private static final String USER_AGENT = "callsign-lookup/2.0";
+    private static final String USER_AGENT = "callsign-lookup/1.0";
     private static final int ATTEMPTS = 5;
 
     private final URI url;

@@ -51,14 +51,14 @@ are logged out. With cron, the cron service must be running.
 
 ## By hand
 
-    callsign lookup KD9ABC
-    callsign lookup 'KD9G*'
-    callsign full KD9ABC
+    callsign lookup W1AW
+    callsign lookup 'W1A*'
+    callsign full W1AW
     callsign name SMITH, JOHN
-    callsign city MUNCIE, IN
-    callsign zip 47302
-    callsign club MUNCIE, IN
-    callsign old KC9XYZ
+    callsign city NEWINGTON, CT
+    callsign zip 06111
+    callsign club NEWINGTON, CT
+    callsign old CALL
 
 Add `--all` to include expired and canceled licenses.
 
@@ -70,7 +70,7 @@ Add `--all` to include expired and canceled licenses.
 - A search result is one line per license: call sign, name, class, city, state,
   status. Five lines at a time; `M` for more. At most 1000 matches.
 - One call sign shows the main record with the mailing address.
-- `FULL KD9ABC` shows every non-empty field of every table, 16 lines at a time.
+- `FULL W1AW` shows every non-empty field of every table, 16 lines at a time.
   FCC codes are spelled out where the FCC defines them.
 - `ALL` in front includes expired and canceled licenses. `H` is help. `B`, `Q`
   or `BYE` leaves.

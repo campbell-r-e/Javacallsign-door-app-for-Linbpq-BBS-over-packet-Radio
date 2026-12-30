@@ -29,7 +29,7 @@ public final class Main {
     private static final List<String> SEARCHES = List.of("full", "call", "name", "city", "zip", "club", "old");
     private static final String USAGE_TEXT = String.join("\n",
             "usage: java -jar callsign-lookup.jar [--data DIR] COMMAND",
-            "  lookup CALL | lookup name SMITH, JOHN | lookup city MUNCIE, IN ...",
+            "  lookup CALL | lookup name SMITH, JOHN | lookup city NEWINGTON, CT ...",
             "  full CALL, name ..., city ..., zip ..., club ..., old CALL   (add --all",
             "      to include expired and canceled licenses)",
             "  door [--callsign-first] [--idle SECONDS]",

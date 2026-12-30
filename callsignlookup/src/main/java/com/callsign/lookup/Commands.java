@@ -22,14 +22,14 @@ final class Commands {
     private static final Pattern STATE = Pattern.compile("[A-Za-z]{2}");
 
     static final List<String> HELP = List.of(
-            "Type a call sign (KD9ABC), or part of one with * or ? (KD9G*).",
-            "FULL KD9ABC          every FCC field for one license",
+            "Type a call sign (W1AW), or part of one with * or ? (W1A*).",
+            "FULL W1AW            every FCC field for one license",
             "NAME SMITH, JOHN     last name, first name optional, SMI* allowed",
-            "CITY MUNCIE, IN      licensees in a city",
-            "ZIP 47302            licensees in a ZIP code",
-            "CLUB words           clubs by name; also CLUB 47302, CLUB IN,",
-            "                     CLUB MUNCIE, IN",
-            "OLD KC9XYZ           who held a former call sign",
+            "CITY NEWINGTON, CT   licensees in a city",
+            "ZIP 06111            licensees in a ZIP code",
+            "CLUB words           clubs by name; also CLUB 06111, CLUB CT,",
+            "                     CLUB NEWINGTON, CT",
+            "OLD CALL             who held a former call sign",
             "Put ALL first to include expired and canceled licenses.",
             "M more, H help, B bye.");
 
@@ -181,7 +181,7 @@ final class Commands {
     private Reply city(Search search, String rest, boolean all) throws SQLException {
         String[] place = place(rest);
         return place == null
-                ? say("Type CITY NAME, ST (for example CITY MUNCIE, IN).")
+                ? say("Type CITY NAME, ST (for example CITY NEWINGTON, CT).")
                 : list(search.byCity(place[0], place[1], all), all);
     }
 

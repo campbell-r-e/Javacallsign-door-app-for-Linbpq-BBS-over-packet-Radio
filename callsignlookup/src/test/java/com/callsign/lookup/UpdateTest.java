@@ -68,7 +68,7 @@ class UpdateTest {
         synchronized (requests) {
             requests.add(method + (range == null ? "" : " " + range));
         }
-        assertEquals("callsign-lookup/2.0", exchange.getRequestHeaders().getFirst("User-Agent"));
+        assertEquals("callsign-lookup/1.0", exchange.getRequestHeaders().getFirst("User-Agent"));
         if (exchange.getRequestHeaders().containsKey("Accept-Encoding")) {
             status = 403; // As data.fcc.gov does.
         }
